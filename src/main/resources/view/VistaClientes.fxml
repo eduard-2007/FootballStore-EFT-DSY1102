@@ -7,8 +7,8 @@
 
 <BorderPane prefHeight="720.0" prefWidth="1180.0"
             xmlns="http://javafx.com/javafx/21"
-            xmlns:fx="http://javafx.com/fxml/1">
-
+            xmlns:fx="http://javafx.com/fxml/1"
+            stylesheets="@../css/estilos.css">
     <top>
         <VBox spacing="6.0" styleClass="page-header">
             <padding>
