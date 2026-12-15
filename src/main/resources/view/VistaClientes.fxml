@@ -6,6 +6,7 @@
 <?import javafx.scene.layout.*?>
 
 <BorderPane prefHeight="720.0" prefWidth="1180.0"
+            fx:controller="cl.duoc.footballstore.controller.ClienteController"
             xmlns="http://javafx.com/javafx/21"
             xmlns:fx="http://javafx.com/fxml/1"
             stylesheets="@../css/estilos.css">
