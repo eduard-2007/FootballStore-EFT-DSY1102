@@ -1,26 +1,33 @@
 package cl.duoc.footballstore;
 
+import java.io.IOException;
 import javafx.application.Application;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.control.Label;
-import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 
 public class App extends Application {
 
     @Override
-    public void start(Stage stage) {
+    public void start(Stage stage) throws IOException {
 
-        Label mensaje = new Label(
-                "Football Store - Gestión de cotizaciones"
+        FXMLLoader loader = new FXMLLoader(
+                App.class.getResource("/view/VistaClientes.fxml")
         );
 
-        StackPane root = new StackPane(mensaje);
+        Parent root = loader.load();
 
-        Scene scene = new Scene(root, 800, 500);
+        Scene scene = new Scene(root);
 
-        stage.setTitle("Football Store");
+        scene.getStylesheets().add(
+                App.class.getResource("/css/estilos.css").toExternalForm()
+        );
+
+        stage.setTitle("Football Store - Gestión de clientes");
         stage.setScene(scene);
+        stage.setMinWidth(1000);
+        stage.setMinHeight(700);
         stage.show();
     }
 
