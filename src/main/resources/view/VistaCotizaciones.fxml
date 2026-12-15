@@ -1,0 +1,279 @@
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane prefHeight="700.0" prefWidth="1100.0"
+            xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1">
+
+    <children>
+        <VBox spacing="18.0"
+              AnchorPane.topAnchor="0.0"
+              AnchorPane.bottomAnchor="0.0"
+              AnchorPane.leftAnchor="0.0"
+              AnchorPane.rightAnchor="0.0"
+              style="-fx-background-color: #f3f6fb;">
+
+            <padding>
+                <Insets top="22" right="22" bottom="22" left="22"/>
+            </padding>
+
+            <!-- ENCABEZADO -->
+            <HBox alignment="CENTER_LEFT" spacing="12">
+                <VBox spacing="4">
+                    <Label text="Gestión de cotizaciones"
+                           style="-fx-font-size: 25px; -fx-font-weight: bold; -fx-text-fill: #172b45;"/>
+                    <Label text="Administra las solicitudes de camisetas de Football Store"
+                           style="-fx-font-size: 12px; -fx-text-fill: #718096;"/>
+                </VBox>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <Label text="FOOTBALL STORE"
+                       style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #2871ce;"/>
+            </HBox>
+
+            <!-- CONTENIDO PRINCIPAL -->
+            <HBox spacing="18" VBox.vgrow="ALWAYS">
+
+                <!-- FORMULARIO IZQUIERDO -->
+                <VBox prefWidth="330" minWidth="310" maxWidth="350"
+                      spacing="12"
+                      style="-fx-background-color: white; -fx-background-radius: 12; -fx-border-color: #e1e8f0; -fx-border-radius: 12;">
+
+                    <padding>
+                        <Insets top="18" right="16" bottom="16" left="16"/>
+                    </padding>
+
+                    <Label text="Nueva cotización"
+                           style="-fx-font-size: 17px; -fx-font-weight: bold; -fx-text-fill: #172b45;"/>
+
+                    <Label text="Completa los datos de la camiseta"
+                           style="-fx-font-size: 11px; -fx-text-fill: #8290a3;"/>
+
+                    <Separator/>
+
+                    <ScrollPane fitToWidth="true" hbarPolicy="NEVER"
+                                VBox.vgrow="ALWAYS"
+                                style="-fx-background-color: transparent; -fx-background: transparent;">
+
+                        <content>
+                            <VBox spacing="10">
+
+                                <Label text="Cliente"
+                                       style="-fx-font-weight: bold;"/>
+                                <ComboBox fx:id="cmbCliente"
+                                          promptText="Selecciona un cliente"
+                                          prefHeight="36"
+                                          maxWidth="Infinity"/>
+
+                                <Label text="Tipo de cotización"
+                                       style="-fx-font-weight: bold;"/>
+                                <ComboBox fx:id="cmbTipo"
+                                          promptText="Selecciona el tipo"
+                                          prefHeight="36"
+                                          maxWidth="Infinity"/>
+
+                                <Separator/>
+
+                                <Label text="Datos de la camiseta"
+                                       style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #2871ce;"/>
+
+                                <Label text="Equipo"/>
+                                <TextField fx:id="txtEquipo"
+                                           promptText="Ej: Real Madrid"
+                                           prefHeight="36"/>
+
+                                <Label text="Temporada"/>
+                                <TextField fx:id="txtTemporada"
+                                           promptText="Ej: 2025/2026"
+                                           prefHeight="36"/>
+
+                                <Label text="Talla"/>
+                                <ComboBox fx:id="cmbTalla"
+                                          promptText="Selecciona una talla"
+                                          prefHeight="36"
+                                          maxWidth="Infinity"/>
+
+                                <Label text="Cantidad"/>
+                                <TextField fx:id="txtCantidad"
+                                           promptText="Ej: 1"
+                                           prefHeight="36"/>
+
+                                <Separator/>
+
+                                <Label text="Personalización"
+                                       style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #2871ce;"/>
+
+                                <Label text="Nombre del jugador"/>
+                                <TextField fx:id="txtNombreJugador"
+                                           promptText="Ej: MESSI"
+                                           prefHeight="36"/>
+
+                                <Label text="Número del jugador"/>
+                                <TextField fx:id="txtNumeroJugador"
+                                           promptText="Ej: 10"
+                                           prefHeight="36"/>
+
+                                <Label text="Cantidad de parches"/>
+                                <TextField fx:id="txtParches"
+                                           promptText="Ej: 2"
+                                           prefHeight="36"/>
+
+                                <Separator/>
+
+                                <Label text="Detalles de catálogo"
+                                       style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #2871ce;"/>
+
+                                <Label text="Versión"/>
+                                <ComboBox fx:id="cmbVersion"
+                                          promptText="Selecciona una versión"
+                                          prefHeight="36"
+                                          maxWidth="Infinity"/>
+
+                                <Label text="Edición"/>
+                                <ComboBox fx:id="cmbEdicion"
+                                          promptText="Selecciona una edición"
+                                          prefHeight="36"
+                                          maxWidth="Infinity"/>
+
+                                <Label text="Imagen de referencia"/>
+                                <Button fx:id="btnSeleccionarImagen"
+                                        text="Seleccionar imagen"
+                                        prefHeight="36"
+                                        maxWidth="Infinity"
+                                        style="-fx-background-color: #eaf1fb; -fx-text-fill: #2467bd; -fx-font-weight: bold; -fx-background-radius: 7;"/>
+
+                                <Label fx:id="lblImagenSeleccionada"
+                                       text="Ninguna imagen seleccionada"
+                                       wrapText="true"
+                                       style="-fx-font-size: 10px; -fx-text-fill: #8290a3;"/>
+
+                            </VBox>
+                        </content>
+                    </ScrollPane>
+
+                    <HBox spacing="8">
+                        <Button fx:id="btnGuardar"
+                                text="Guardar cotización"
+                                prefHeight="40"
+                                HBox.hgrow="ALWAYS"
+                                style="-fx-background-color: #2871ce; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 7;"/>
+
+                        <Button fx:id="btnLimpiar"
+                                text="Limpiar"
+                                prefHeight="40"
+                                style="-fx-background-color: #eaf0f7; -fx-text-fill: #34465e; -fx-background-radius: 7;"/>
+                    </HBox>
+
+                </VBox>
+
+                <!-- TABLA DERECHA -->
+                <VBox spacing="12" HBox.hgrow="ALWAYS"
+                      style="-fx-background-color: white; -fx-background-radius: 12; -fx-border-color: #e1e8f0; -fx-border-radius: 12;">
+
+                    <padding>
+                        <Insets top="18" right="18" bottom="16" left="18"/>
+                    </padding>
+
+                    <HBox alignment="CENTER_LEFT">
+                        <VBox spacing="4">
+                            <Label text="Cotizaciones registradas"
+                                   style="-fx-font-size: 17px; -fx-font-weight: bold; -fx-text-fill: #172b45;"/>
+                            <Label text="Consulta y administra las cotizaciones"
+                                   style="-fx-font-size: 11px; -fx-text-fill: #8290a3;"/>
+                        </VBox>
+
+                        <Region HBox.hgrow="ALWAYS"/>
+
+                        <Label fx:id="lblCantidadCotizaciones"
+                               text="0 cotizaciones"
+                               style="-fx-background-color: #eaf2ff; -fx-text-fill: #2467bd; -fx-padding: 8 12; -fx-background-radius: 15; -fx-font-weight: bold;"/>
+                    </HBox>
+
+                    <!-- BUSCADOR Y FILTROS -->
+                    <HBox spacing="10">
+                        <TextField fx:id="txtBuscar"
+                                   promptText="Buscar por código o cliente..."
+                                   prefHeight="38"
+                                   HBox.hgrow="ALWAYS"/>
+
+                        <ComboBox fx:id="cmbFiltroTipo"
+                                  promptText="Tipo"
+                                  prefWidth="125"
+                                  prefHeight="38"/>
+
+                        <ComboBox fx:id="cmbFiltroEstado"
+                                  promptText="Estado"
+                                  prefWidth="145"
+                                  prefHeight="38"/>
+                    </HBox>
+
+                    <!-- TABLA -->
+                    <TableView fx:id="tablaCotizaciones"
+                               VBox.vgrow="ALWAYS"
+                               minHeight="300">
+
+                        <placeholder>
+                            <Label text="Todavía no hay cotizaciones registradas."
+                                   style="-fx-text-fill: #8290a3; -fx-font-style: italic;"/>
+                        </placeholder>
+
+                        <columns>
+                            <TableColumn fx:id="colCodigo"
+                                         text="Código"
+                                         prefWidth="105"/>
+
+                            <TableColumn fx:id="colCliente"
+                                         text="Cliente"
+                                         prefWidth="135"/>
+
+                            <TableColumn fx:id="colTipo"
+                                         text="Tipo"
+                                         prefWidth="105"/>
+
+                            <TableColumn fx:id="colEquipo"
+                                         text="Equipo"
+                                         prefWidth="125"/>
+
+                            <TableColumn fx:id="colEstado"
+                                         text="Estado"
+                                         prefWidth="125"/>
+
+                            <TableColumn fx:id="colTotal"
+                                         text="Total"
+                                         prefWidth="100"/>
+                        </columns>
+                    </TableView>
+
+                    <!-- INDICADORES -->
+                    <HBox spacing="12" alignment="CENTER_LEFT">
+                        <VBox spacing="4">
+                            <Label text="Total cotizado"
+                                   style="-fx-font-size: 11px; -fx-text-fill: #8290a3;"/>
+                            <Label fx:id="lblTotalCotizado"
+                                   text="0 CLP"
+                                   style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #172b45;"/>
+                        </VBox>
+
+                        <Region HBox.hgrow="ALWAYS"/>
+
+                        <Button fx:id="btnEditar"
+                                text="Editar"
+                                style="-fx-background-color: #eaf1fb; -fx-text-fill: #2467bd; -fx-font-weight: bold; -fx-background-radius: 7;"/>
+
+                        <Button fx:id="btnAvanzar"
+                                text="Avanzar estado"
+                                style="-fx-background-color: #e5f5ec; -fx-text-fill: #25834c; -fx-font-weight: bold; -fx-background-radius: 7;"/>
+
+                        <Button fx:id="btnEliminar"
+                                text="Eliminar"
+                                style="-fx-background-color: #fdebed; -fx-text-fill: #c03945; -fx-font-weight: bold; -fx-background-radius: 7;"/>
+                    </HBox>
+
+                </VBox>
+
+            </HBox>
+        </VBox>
+    </children>
+</AnchorPane>
