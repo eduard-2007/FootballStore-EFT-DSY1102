@@ -49,18 +49,36 @@
                         <Label text="Nombre completo" styleClass="field-label"/>
                         <TextField fx:id="txtNombre"
                                    promptText="Ej. Juan Pérez"/>
+
+                        <Label fx:id="lblErrorNombre"
+                               text="Ingresa el nombre del cliente"
+                               styleClass="error-label"
+                               visible="false"
+                               managed="false"/>
                     </VBox>
 
                     <VBox spacing="6.0">
                         <Label text="Correo electrónico" styleClass="field-label"/>
                         <TextField fx:id="txtCorreo"
                                    promptText="Ej. correo@email.com"/>
+
+                        <Label fx:id="lblErrorCorreo"
+                               text="Ingresa un correo electrónico válido"
+                               styleClass="error-label"
+                               visible="false"
+                               managed="false"/>
                     </VBox>
 
                     <VBox spacing="6.0">
                         <Label text="Teléfono" styleClass="field-label"/>
                         <TextField fx:id="txtTelefono"
                                    promptText="Ej. 912345678"/>
+
+                        <Label fx:id="lblErrorTelefono"
+                               text="Ingresa un teléfono válido"
+                               styleClass="error-label"
+                               visible="false"
+                               managed="false"/>
                     </VBox>
 
                     <Region VBox.vgrow="ALWAYS"/>

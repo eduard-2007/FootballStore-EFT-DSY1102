@@ -1,7 +1,4 @@
 
-/* =================================
-   FOOTBALL STORE - ESTILOS GENERALES
-   ================================= */
 
 .root {
     -fx-font-family: "Segoe UI";
@@ -9,7 +6,7 @@
     -fx-font-size: 13px;
 }
 
-/* ENCABEZADO */
+
 
 .page-header {
     -fx-background-color: #14243A;
@@ -26,7 +23,7 @@
     -fx-text-fill: #C5D1DF;
 }
 
-/* TARJETAS */
+
 
 .card {
     -fx-background-color: white;
@@ -52,7 +49,7 @@
     -fx-text-fill: #34445A;
 }
 
-/* CAMPOS DE TEXTO */
+
 
 .text-field {
     -fx-background-color: #F8FAFC;
@@ -68,7 +65,7 @@
     -fx-background-color: white;
 }
 
-/* BUSCADOR */
+
 
 .search-field {
     -fx-background-color: white;
@@ -78,7 +75,7 @@
     -fx-padding: 11px;
 }
 
-/* BOTONES */
+
 
 .button {
     -fx-cursor: hand;
@@ -114,7 +111,7 @@
     -fx-background-color: #F7D8DA;
 }
 
-/* TABLA */
+
 
 .table-view {
     -fx-background-color: white;
@@ -150,7 +147,7 @@
     -fx-fill: #14243A;
 }
 
-/* ETIQUETAS */
+
 
 .section-caption {
     -fx-text-fill: #8492A6;
@@ -165,10 +162,18 @@
     -fx-background-radius: 15px;
     -fx-font-weight: bold;
 }
-/* MENSAJE DE TABLA VACÍA */
+
 
 .table-placeholder {
     -fx-text-fill: #8492A6;
     -fx-font-size: 13px;
     -fx-font-style: italic;
+}
+
+
+
+.error-label {
+    -fx-text-fill: #C03945;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
 }
