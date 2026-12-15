@@ -1,5 +1,7 @@
 package cl.duoc.footballstore.model;
 
+import java.time.LocalDate;
+
 public class CotizacionCatalogo extends Cotizacion implements GenerableResumen {
 
     private String version;
@@ -64,6 +66,22 @@ public class CotizacionCatalogo extends Cotizacion implements GenerableResumen {
     }
 
     public void setEdicion(String edicion) {
+        this.edicion = edicion;
+    }
+
+
+    // Constructor para recuperar cotizaciones desde SQLite
+    public CotizacionCatalogo(String codigo, Cliente cliente,
+                              LocalDate fecha, EstadoCotizacion estado,
+                              String equipo, String temporada,
+                              String talla, int cantidad,
+                              String rutaImagen,
+                              String version, String edicion) {
+
+        super(codigo, cliente, fecha, estado,
+                equipo, temporada, talla, cantidad, rutaImagen);
+
+        this.version = version;
         this.edicion = edicion;
     }
 }

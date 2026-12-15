@@ -16,15 +16,28 @@ public abstract class Cotizacion {
     private int cantidad;
     private String rutaImagen;
 
+    // Constructor para cotizaciones nuevas
     protected Cotizacion(String codigo, Cliente cliente,
+                         String equipo, String temporada,
+                         String talla, int cantidad,
+                         String rutaImagen) {
+
+        this(codigo, cliente, LocalDate.now(),
+                EstadoCotizacion.COTIZADA,
+                equipo, temporada, talla, cantidad, rutaImagen);
+    }
+
+    // Constructor para recuperar cotizaciones desde SQLite
+    protected Cotizacion(String codigo, Cliente cliente,
+                         LocalDate fecha, EstadoCotizacion estado,
                          String equipo, String temporada,
                          String talla, int cantidad,
                          String rutaImagen) {
 
         this.codigo = codigo;
         this.cliente = cliente;
-        this.fecha = LocalDate.now();
-        this.estado = EstadoCotizacion.COTIZADA;
+        this.fecha = fecha;
+        this.estado = estado;
         this.equipo = equipo;
         this.temporada = temporada;
         this.talla = talla;
@@ -32,10 +45,8 @@ public abstract class Cotizacion {
         this.rutaImagen = rutaImagen;
     }
 
-    // Cada tipo de cotización calculará su propio precio
     public abstract int calcularTotal();
 
-    // Avanzar al siguiente estado
     public void avanzarEstado() {
 
         EstadoCotizacion[] estados = EstadoCotizacion.values();

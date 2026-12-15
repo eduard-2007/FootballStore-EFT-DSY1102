@@ -1,5 +1,7 @@
 package cl.duoc.footballstore.model;
 
+import java.time.LocalDate;
+
 public class CotizacionPersonalizada extends Cotizacion implements GenerableResumen {
 
     private String nombreJugador;
@@ -93,6 +95,27 @@ public class CotizacionPersonalizada extends Cotizacion implements GenerableResu
 
     public void setCantidadParches(int cantidadParches) {
         this.cantidadParches = cantidadParches;
+        validarDatos();
+    }
+
+
+    // Constructor para recuperar cotizaciones desde SQLite
+    public CotizacionPersonalizada(String codigo, Cliente cliente,
+                                   LocalDate fecha, EstadoCotizacion estado,
+                                   String equipo, String temporada,
+                                   String talla, int cantidad,
+                                   String rutaImagen,
+                                   String nombreJugador,
+                                   int numeroJugador,
+                                   int cantidadParches) {
+
+        super(codigo, cliente, fecha, estado,
+                equipo, temporada, talla, cantidad, rutaImagen);
+
+        this.nombreJugador = nombreJugador;
+        this.numeroJugador = numeroJugador;
+        this.cantidadParches = cantidadParches;
+
         validarDatos();
     }
 }
