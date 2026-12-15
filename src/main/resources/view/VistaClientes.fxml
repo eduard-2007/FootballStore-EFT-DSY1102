@@ -117,6 +117,10 @@
                                          text="Teléfono"
                                          prefWidth="130.0"/>
                         </columns>
+                        <placeholder>
+                            <Label text="Aún no hay clientes registrados"
+                                   styleClass="table-placeholder"/>
+                        </placeholder>
                     </TableView>
 
                     <HBox alignment="CENTER_RIGHT" spacing="10.0">

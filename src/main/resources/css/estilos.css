@@ -165,3 +165,10 @@
     -fx-background-radius: 15px;
     -fx-font-weight: bold;
 }
+/* MENSAJE DE TABLA VACÍA */
+
+.table-placeholder {
+    -fx-text-fill: #8492A6;
+    -fx-font-size: 13px;
+    -fx-font-style: italic;
+}
