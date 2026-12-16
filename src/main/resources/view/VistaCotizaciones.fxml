@@ -112,6 +112,38 @@
                                           promptText="Selecciona un cliente"
                                           prefHeight="36"
                                           maxWidth="Infinity"/>
+                                <Label text="Cotizaciones anteriores"
+                                       style="-fx-font-weight: bold;"/>
+
+                                <ComboBox fx:id="cmbCotizacionCliente"
+                                          promptText="Selecciona una cotización"
+                                          prefHeight="36"
+                                          maxWidth="Infinity"/>
+
+                                <VBox alignment="CENTER"
+                                      spacing="8"
+                                      style="-fx-background-color: #f7f9fc;
+             -fx-background-radius: 8;
+             -fx-padding: 10;
+             -fx-border-color: #e1e8f0;
+             -fx-border-radius: 8;">
+
+                                    <ImageView fx:id="imgCamisetaCotizada"
+                                               fitWidth="230"
+                                               fitHeight="160"
+                                               preserveRatio="true"
+                                               smooth="true"/>
+
+                                    <Label fx:id="lblDatosCamisetaCotizada"
+                                           text="Selecciona un cliente para ver sus cotizaciones."
+                                           wrapText="true"
+                                           maxWidth="260"
+                                           style="-fx-font-size: 11px;
+                  -fx-text-fill: #52647a;"/>
+
+                                </VBox>
+
+                                <Separator/>
 
                                 <Label text="Tipo de cotización" styleClass="field-label"/>
                                 <ComboBox fx:id="cmbTipo"

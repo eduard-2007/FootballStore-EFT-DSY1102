@@ -72,7 +72,9 @@ public class ClienteController {
 
     // Configurar columnas de la tabla
     private void configurarTabla() {
-
+        tablaClientes.setColumnResizePolicy(
+                TableView.CONSTRAINED_RESIZE_POLICY_ALL_COLUMNS
+        );
         colId.setCellValueFactory(
                 dato -> new ReadOnlyObjectWrapper<>(dato.getValue().getIdCliente())
         );

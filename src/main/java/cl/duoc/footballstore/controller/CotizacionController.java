@@ -23,11 +23,15 @@ import java.util.Locale;
 import java.util.Optional;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.util.StringConverter;
 
 public class CotizacionController {
 
     // Controles del formulario
     @FXML private ComboBox<Cliente> cmbCliente;
+    @FXML private ComboBox<Cotizacion> cmbCotizacionCliente;
+    @FXML private ImageView imgCamisetaCotizada;
+    @FXML private Label lblDatosCamisetaCotizada;
     @FXML private ComboBox<String> cmbTipo;
     @FXML private TextField txtEquipo;
     @FXML private TextField txtTemporada;
@@ -92,6 +96,41 @@ public class CotizacionController {
 
         configurarCombos();
         configurarTabla();
+        cmbCotizacionCliente.setConverter(
+                new StringConverter<Cotizacion>() {
+
+                    @Override
+                    public String toString(Cotizacion cotizacion) {
+                        if (cotizacion == null) {
+                            return "";
+                        }
+
+                        return cotizacion.getCodigo()
+                                + " - "
+                                + cotizacion.getEquipo();
+                    }
+
+                    @Override
+                    public Cotizacion fromString(String texto) {
+                        return null;
+                    }
+                }
+        );
+
+        cmbCliente.valueProperty().addListener(
+                (observable, anterior, seleccionado) ->
+                        cargarCotizacionesDelCliente(seleccionado)
+        );
+
+        cmbCotizacionCliente.valueProperty().addListener(
+                (observable, anterior, seleccionada) ->
+                        mostrarCamisetaCotizada(seleccionada)
+        );
+
+        cmbCotizacionCliente.valueProperty().addListener(
+                (observable, anterior, seleccionada) ->
+                        mostrarCamisetaCotizada(seleccionada)
+        );
 
         cotizacionesFiltradas =
                 new FilteredList<>(listaCotizaciones, cotizacion -> true);
@@ -138,6 +177,7 @@ public class CotizacionController {
         cargarClientes();
         cargarCotizaciones();
 
+
         actualizarCamposPorTipo();
         actualizarBotonesSeleccion();
     }
@@ -183,7 +223,9 @@ public class CotizacionController {
 
     // Configurar columnas de la tabla
     private void configurarTabla() {
-
+        tablaCotizaciones.setColumnResizePolicy(
+                TableView.CONSTRAINED_RESIZE_POLICY_ALL_COLUMNS
+        );
         colCodigo.setCellValueFactory(
                 dato -> new ReadOnlyStringWrapper(
                         dato.getValue().getCodigo()
@@ -280,6 +322,9 @@ public class CotizacionController {
         try {
 
             listaCotizaciones.setAll(cotizacionDAO.listar());
+            if (cmbCliente.getValue() != null) {
+                cargarCotizacionesDelCliente(cmbCliente.getValue());
+            }
 
             actualizarIndicadores();
             aplicarFiltros();
@@ -295,7 +340,96 @@ public class CotizacionController {
             e.printStackTrace();
         }
     }
+    // Buscar cotizaciones del cliente seleccionado
+    private void cargarCotizacionesDelCliente(Cliente cliente) {
 
+        cmbCotizacionCliente.getItems().clear();
+        cmbCotizacionCliente.setValue(null);
+
+        imgCamisetaCotizada.setImage(null);
+
+        if (cliente == null) {
+            lblDatosCamisetaCotizada.setText(
+                    "Selecciona un cliente."
+            );
+            return;
+        }
+
+        ObservableList<Cotizacion> cotizacionesCliente =
+                FXCollections.observableArrayList();
+
+        for (Cotizacion cotizacion : listaCotizaciones) {
+
+            if (cotizacion.getCliente() != null
+                    && cotizacion.getCliente().getIdCliente()
+                    == cliente.getIdCliente()) {
+
+                cotizacionesCliente.add(cotizacion);
+            }
+        }
+
+        cmbCotizacionCliente.setItems(cotizacionesCliente);
+
+        if (cotizacionesCliente.isEmpty()) {
+
+            lblDatosCamisetaCotizada.setText(
+                    "Este cliente no tiene cotizaciones."
+            );
+
+            return;
+        }
+
+        cmbCotizacionCliente.setValue(cotizacionesCliente.get(0));
+    }
+
+    // Mostrar la camiseta de la cotización seleccionada
+    private void mostrarCamisetaCotizada(Cotizacion cotizacion) {
+
+        imgCamisetaCotizada.setImage(null);
+
+        if (cotizacion == null) {
+            lblDatosCamisetaCotizada.setText(
+                    "Selecciona una cotización."
+            );
+            return;
+        }
+
+        String detalles =
+                "Código: " + cotizacion.getCodigo()
+                        + "\nEquipo: " + cotizacion.getEquipo()
+                        + "\nTemporada: " + cotizacion.getTemporada()
+                        + "\nTalla: " + cotizacion.getTalla()
+                        + "\nCantidad: " + cotizacion.getCantidad();
+
+        lblDatosCamisetaCotizada.setText(detalles);
+
+        String ruta = cotizacion.getRutaImagen();
+
+        if (ruta == null || ruta.isBlank()) {
+            lblDatosCamisetaCotizada.setText(
+                    detalles + "\nNo tiene imagen registrada."
+            );
+            return;
+        }
+
+        File archivo = new File(ruta);
+
+        if (!archivo.exists()) {
+            lblDatosCamisetaCotizada.setText(
+                    detalles + "\nNo se encontró la imagen."
+            );
+            return;
+        }
+
+        Image imagen = new Image(
+                archivo.toURI().toString()
+        );
+
+        imgCamisetaCotizada.setImage(imagen);
+    }
+
+
+    
     // Actualizar indicadores
     private void actualizarIndicadores() {
 
