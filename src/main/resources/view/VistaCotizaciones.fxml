@@ -61,15 +61,13 @@
                         <content>
                             <VBox spacing="10">
 
-                                <Label text="Cliente"
-                                       style="-fx-font-weight: bold;"/>
+                                <Label text="Cliente" styleClass="field-label"/>
                                 <ComboBox fx:id="cmbCliente"
                                           promptText="Selecciona un cliente"
                                           prefHeight="36"
                                           maxWidth="Infinity"/>
 
-                                <Label text="Tipo de cotización"
-                                       style="-fx-font-weight: bold;"/>
+                                <Label text="Tipo de cotización" styleClass="field-label"/>
                                 <ComboBox fx:id="cmbTipo"
                                           promptText="Selecciona el tipo"
                                           prefHeight="36"
@@ -80,23 +78,23 @@
                                 <Label text="Datos de la camiseta"
                                        style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #2871ce;"/>
 
-                                <Label text="Equipo"/>
+                                <Label text="Equipo" styleClass="field-label"/>
                                 <TextField fx:id="txtEquipo"
                                            promptText="Ej: Real Madrid"
                                            prefHeight="36"/>
 
-                                <Label text="Temporada"/>
+                                <Label text="Temporada" styleClass="field-label"/>
                                 <TextField fx:id="txtTemporada"
                                            promptText="Ej: 2025/2026"
                                            prefHeight="36"/>
 
-                                <Label text="Talla"/>
+                                <Label text="Talla" styleClass="field-label"/>
                                 <ComboBox fx:id="cmbTalla"
                                           promptText="Selecciona una talla"
                                           prefHeight="36"
                                           maxWidth="Infinity"/>
 
-                                <Label text="Cantidad"/>
+                                <Label text="Cantidad" styleClass="field-label"/>
                                 <TextField fx:id="txtCantidad"
                                            promptText="Ej: 1"
                                            prefHeight="36"/>
@@ -106,17 +104,17 @@
                                 <Label text="Personalización"
                                        style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #2871ce;"/>
 
-                                <Label text="Nombre del jugador"/>
+                                <Label text="Nombre del jugador" styleClass="field-label"/>
                                 <TextField fx:id="txtNombreJugador"
                                            promptText="Ej: MESSI"
                                            prefHeight="36"/>
 
-                                <Label text="Número del jugador"/>
+                                <Label text="Número del jugador" styleClass="field-label"/>
                                 <TextField fx:id="txtNumeroJugador"
                                            promptText="Ej: 10"
                                            prefHeight="36"/>
 
-                                <Label text="Cantidad de parches"/>
+                                <Label text="Cantidad de parches" styleClass="field-label"/>
                                 <TextField fx:id="txtParches"
                                            promptText="Ej: 2"
                                            prefHeight="36"/>
@@ -126,19 +124,19 @@
                                 <Label text="Detalles de catálogo"
                                        style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #2871ce;"/>
 
-                                <Label text="Versión"/>
+                                <Label text="Versión" styleClass="field-label"/>
                                 <ComboBox fx:id="cmbVersion"
                                           promptText="Selecciona una versión"
                                           prefHeight="36"
                                           maxWidth="Infinity"/>
 
-                                <Label text="Edición"/>
+                                <Label text="Edición" styleClass="field-label"/>
                                 <ComboBox fx:id="cmbEdicion"
                                           promptText="Selecciona una edición"
                                           prefHeight="36"
                                           maxWidth="Infinity"/>
 
-                                <Label text="Imagen de referencia"/>
+                                <Label text="Imagen de referencia" styleClass="field-label"/>
                                 <Button fx:id="btnSeleccionarImagen"
                                         text="Seleccionar imagen"
                                         prefHeight="36"
