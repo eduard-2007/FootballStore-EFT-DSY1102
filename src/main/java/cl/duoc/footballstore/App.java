@@ -62,7 +62,7 @@ public class App extends Application {
                 App.class.getResource("/css/estilos.css").toExternalForm()
         );
 
-        stage.setTitle("Football Store");
+        stage.setTitle("Tarjeta Roja Store");
         stage.setScene(scene);
         stage.setMinWidth(1000);
         stage.setMinHeight(750);

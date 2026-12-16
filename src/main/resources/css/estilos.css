@@ -1,12 +1,14 @@
 .root {
     -fx-font-family: "Segoe UI";
-    -fx-background-color: #E9F2EA;
+    -fx-background-color: #F2F2F2;
     -fx-font-size: 13px;
 }
 
 /* ENCABEZADOS */
 .page-header {
-    -fx-background-color: #173B32;
+    -fx-background-color: #252329;
+    -fx-border-color: transparent transparent #D62828 transparent;
+    -fx-border-width: 0 0 4px 0;
 }
 
 .page-title {
@@ -17,14 +19,14 @@
 
 .page-subtitle {
     -fx-font-size: 13px;
-    -fx-text-fill: #D0E5D7;
+    -fx-text-fill: #D5D5D5;
 }
 
 /* TARJETAS */
 .card {
-    -fx-background-color: #F7FBF7;
+    -fx-background-color: white;
     -fx-background-radius: 12px;
-    -fx-border-color: #C5DCCB;
+    -fx-border-color: #DDDDDD;
     -fx-border-radius: 12px;
     -fx-padding: 20px;
 }
@@ -32,50 +34,50 @@
 .card-title {
     -fx-font-size: 18px;
     -fx-font-weight: bold;
-    -fx-text-fill: #173B32;
+    -fx-text-fill: #202329;
 }
 
 .helper-text {
     -fx-font-size: 12px;
-    -fx-text-fill: #718779;
+    -fx-text-fill: #777777;
 }
 
 .field-label {
     -fx-font-weight: bold;
-    -fx-text-fill: #285640;
+    -fx-text-fill: #333333;
 }
 
-/* CAMPOS DE TEXTO */
+/* CAMPOS */
 .text-field {
-    -fx-background-color: #EDF5EE;
-    -fx-border-color: #BBD1C1;
+    -fx-background-color: #F8F8F8;
+    -fx-border-color: #D8D8D8;
     -fx-border-radius: 7px;
     -fx-background-radius: 7px;
     -fx-padding: 10px;
-    -fx-text-fill: #243B30;
+    -fx-text-fill: #202329;
 }
 
 .text-field:focused {
-    -fx-border-color: #269B58;
+    -fx-border-color: #D62828;
     -fx-background-color: white;
 }
 
-/* LISTAS DESPLEGABLES */
+/* LISTAS */
 .combo-box-base {
-    -fx-background-color: #EDF5EE;
-    -fx-border-color: #BBD1C1;
+    -fx-background-color: #F8F8F8;
+    -fx-border-color: #D8D8D8;
     -fx-border-radius: 7px;
     -fx-background-radius: 7px;
 }
 
 .combo-box-base:focused {
-    -fx-border-color: #269B58;
+    -fx-border-color: #D62828;
 }
 
 /* BUSCADOR */
 .search-field {
-    -fx-background-color: #F7FBF7;
-    -fx-border-color: #BBD1C1;
+    -fx-background-color: white;
+    -fx-border-color: #D8D8D8;
     -fx-border-radius: 8px;
     -fx-background-radius: 8px;
     -fx-padding: 11px;
@@ -90,77 +92,77 @@
 }
 
 .primary-button {
-    -fx-background-color: #269B58;
+    -fx-background-color: #D62828;
     -fx-text-fill: white;
 }
 
 .primary-button:hover {
-    -fx-background-color: #187A43;
+    -fx-background-color: #B71C1C;
 }
 
 .secondary-button {
-    -fx-background-color: #FCE8D5;
-    -fx-text-fill: #925019;
+    -fx-background-color: #EEEEEE;
+    -fx-text-fill: #202329;
 }
 
 .secondary-button:hover {
-    -fx-background-color: #F5D5B7;
+    -fx-background-color: #DDDDDD;
 }
 
 .danger-button {
-    -fx-background-color: #FCEBEC;
-    -fx-text-fill: #C03945;
+    -fx-background-color: #FCE8E8;
+    -fx-text-fill: #B71C1C;
 }
 
 .danger-button:hover {
-    -fx-background-color: #F7D8DA;
+    -fx-background-color: #F5D0D0;
 }
 
 /* TABLAS */
 .table-view {
-    -fx-background-color: #F7FBF7;
-    -fx-border-color: #C5DCCB;
+    -fx-background-color: white;
+    -fx-border-color: #DDDDDD;
     -fx-border-radius: 7px;
     -fx-background-radius: 7px;
 }
 
 .table-view .column-header-background {
-    -fx-background-color: #DCEBDD;
+    -fx-background-color: #F7E5E5;
 }
 
 .table-view .column-header {
-    -fx-background-color: #DCEBDD;
+    -fx-background-color: #F7E5E5;
     -fx-size: 38px;
 }
 
 .table-view .column-header .label {
-    -fx-text-fill: #244B35;
+    -fx-text-fill: #202329;
     -fx-font-weight: bold;
 }
 
 .table-row-cell {
-    -fx-background-color: #F7FBF7;
-    -fx-border-color: transparent transparent #E2ECE3 transparent;
+    -fx-background-color: white;
+    -fx-border-color: transparent transparent #EEEEEE transparent;
 }
 
 .table-row-cell:selected {
-    -fx-background-color: #CDEBD5;
+    -fx-background-color: #F8D7DA;
 }
 
 .table-row-cell:selected .text {
-    -fx-fill: #173B32;
+    -fx-fill: #202329;
 }
 
 /* INDICADORES */
 .section-caption {
-    -fx-text-fill: #269B58;
+    -fx-text-fill: #D62828;
     -fx-font-size: 11px;
     -fx-font-weight: bold;
 }
 
 .counter-label {
-    -fx-background-color: #DDF1E1;
-    -fx-text-fill: #187A43;
+    -fx-background-color: #FCE8E8;
+    -fx-text-fill: #B71C1C;
     -fx-padding: 7px 12px;
     -fx-background-radius: 15px;
     -fx-font-weight: bold;
@@ -168,13 +170,13 @@
 
 /* MENSAJES */
 .table-placeholder {
-    -fx-text-fill: #718779;
+    -fx-text-fill: #777777;
     -fx-font-size: 13px;
     -fx-font-style: italic;
 }
 
 .error-label {
-    -fx-text-fill: #C03945;
+    -fx-text-fill: #B71C1C;
     -fx-font-size: 11px;
     -fx-font-weight: bold;
 }
