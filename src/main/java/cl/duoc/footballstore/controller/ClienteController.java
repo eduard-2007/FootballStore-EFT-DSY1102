@@ -142,16 +142,21 @@ public class ClienteController {
         String correo = txtCorreo.getText().trim();
         String telefono = txtTelefono.getText().trim();
 
-        boolean nombreValido = !nombre.isEmpty();
+        boolean nombreValido = validarNombre(nombre);
+        boolean correoValido = validarCorreo(correo);
+        boolean telefonoValido = validarTelefono(telefono);
 
-        boolean correoValido = correo.matches(
-                "^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$"
+        lblErrorNombre.setText(
+                "Ingresa un nombre válido de entre 2 y 60 caracteres."
         );
 
-        boolean telefonoValido = telefono.isEmpty()
-                || (telefono.matches("[0-9+() .-]+")
-                && telefono.replaceAll("\\D", "").length() >= 7
-                && telefono.replaceAll("\\D", "").length() <= 15);
+        lblErrorCorreo.setText(
+                "Ingresa un correo válido, por ejemplo: usuario@duoc.cl."
+        );
+
+        lblErrorTelefono.setText(
+                "El teléfono debe tener entre 7 y 15 números."
+        );
 
         mostrarError(lblErrorNombre, !nombreValido);
         mostrarError(lblErrorCorreo, !correoValido);
@@ -160,10 +165,103 @@ public class ClienteController {
         return nombreValido && correoValido && telefonoValido;
     }
 
+
+    // Validar nombre
+    private boolean validarNombre(String nombre) {
+
+        if (nombre.length() < 2 || nombre.length() > 60) {
+            return false;
+        }
+
+        for (int i = 0; i < nombre.length(); i++) {
+
+            char letra = nombre.charAt(i);
+
+            if (!Character.isLetter(letra)
+                    && letra != ' '
+                    && letra != '-'
+                    && letra != '\'') {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+
+    // Validar correo
+    private boolean validarCorreo(String correo) {
+
+        if (correo.isEmpty() || correo.contains(" ")) {
+            return false;
+        }
+
+        int arroba = correo.indexOf('@');
+
+        if (arroba <= 0 || arroba != correo.lastIndexOf('@')) {
+            return false;
+        }
+
+        int punto = correo.lastIndexOf('.');
+
+        if (punto <= arroba + 1 || punto >= correo.length() - 2) {
+            return false;
+        }
+
+        if (correo.contains("..")) {
+            return false;
+        }
+
+        return true;
+    }
+
+
+    // Validar teléfono
+    private boolean validarTelefono(String telefono) {
+
+        if (telefono.isEmpty()) {
+            return true;
+        }
+
+        int cantidadNumeros = 0;
+        boolean parentesisAbierto = false;
+
+        for (int i = 0; i < telefono.length(); i++) {
+
+            char caracter = telefono.charAt(i);
+
+            if (Character.isDigit(caracter)) {
+                cantidadNumeros++;
+            }
+            else if (caracter == '+' && i == 0) {
+                continue;
+            }
+            else if (caracter == ' ' || caracter == '-' || caracter == '.') {
+                continue;
+            }
+            else if (caracter == '(' && !parentesisAbierto) {
+                parentesisAbierto = true;
+            }
+            else if (caracter == ')' && parentesisAbierto) {
+                parentesisAbierto = false;
+            }
+            else {
+                return false;
+            }
+        }
+
+        return !parentesisAbierto
+                && cantidadNumeros >= 7
+                && cantidadNumeros <= 15;
+    }
+
+    // Mostrar u ocultar mensajes de error
     private void mostrarError(Label etiqueta, boolean mostrar) {
+
         etiqueta.setVisible(mostrar);
         etiqueta.setManaged(mostrar);
     }
+
 
     // Guardar o actualizar cliente
     private void guardarOActualizar() {
