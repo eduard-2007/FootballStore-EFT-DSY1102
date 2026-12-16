@@ -1,6 +1,7 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
+<?import javafx.scene.image.ImageView?>
 
 <AnchorPane prefHeight="700.0" prefWidth="1100.0"
             xmlns="http://javafx.com/javafx/21"
@@ -147,6 +148,13 @@
                                        text="Ninguna imagen seleccionada"
                                        wrapText="true"
                                        style="-fx-font-size: 10px; -fx-text-fill: #8290a3;"/>
+                                <ImageView fx:id="imgVistaPrevia"
+                                           fitWidth="180.0"
+                                           fitHeight="180.0"
+                                           preserveRatio="true"
+                                           smooth="true"
+                                           visible="false"
+                                           managed="false"/>
 
                             </VBox>
                         </content>

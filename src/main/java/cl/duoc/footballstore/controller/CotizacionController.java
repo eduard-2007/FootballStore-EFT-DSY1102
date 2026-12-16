@@ -21,6 +21,8 @@ import java.sql.SQLException;
 import java.text.NumberFormat;
 import java.util.Locale;
 import java.util.Optional;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 
 public class CotizacionController {
 
@@ -41,6 +43,7 @@ public class CotizacionController {
 
     @FXML private Button btnSeleccionarImagen;
     @FXML private Label lblImagenSeleccionada;
+    @FXML private ImageView imgVistaPrevia;
 
     @FXML private Button btnGuardar;
     @FXML private Button btnLimpiar;
@@ -382,7 +385,7 @@ public class CotizacionController {
         }
     }
 
-    // Seleccionar imagen
+    // Seleccionar y mostrar imagen
     private void seleccionarImagen() {
 
         FileChooser selector = new FileChooser();
@@ -404,9 +407,24 @@ public class CotizacionController {
 
         if (archivo != null) {
 
+            Image imagen = new Image(archivo.toURI().toString());
+
+            if (imagen.isError()) {
+                mostrarAlerta(
+                        Alert.AlertType.WARNING,
+                        "Imagen no válida",
+                        "No se pudo cargar la imagen seleccionada."
+                );
+                return;
+            }
+
             rutaImagenSeleccionada = archivo.getAbsolutePath();
 
             lblImagenSeleccionada.setText(archivo.getName());
+
+            imgVistaPrevia.setImage(imagen);
+            imgVistaPrevia.setVisible(true);
+            imgVistaPrevia.setManaged(true);
         }
     }
 
