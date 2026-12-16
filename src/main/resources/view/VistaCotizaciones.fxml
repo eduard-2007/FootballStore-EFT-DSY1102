@@ -14,7 +14,7 @@
               AnchorPane.bottomAnchor="0.0"
               AnchorPane.leftAnchor="0.0"
               AnchorPane.rightAnchor="0.0"
-              style="-fx-background-color: #f3f6fb;">
+              style="-fx-background-color: #E9F2EA;">
 
             <padding>
                 <Insets top="22" right="22" bottom="22" left="22"/>
@@ -22,17 +22,46 @@
 
             <!-- ENCABEZADO -->
             <HBox alignment="CENTER_LEFT" spacing="12">
+
                 <VBox spacing="4">
                     <Label text="Gestión de cotizaciones"
-                           style="-fx-font-size: 25px; -fx-font-weight: bold; -fx-text-fill: #172b45;"/>
+                           style="-fx-font-size: 25px; -fx-font-weight: bold; -fx-text-fill: #173B32;"/>
+
                     <Label text="Administra las solicitudes de camisetas de Football Store"
-                           style="-fx-font-size: 12px; -fx-text-fill: #718096;"/>
+                           style="-fx-font-size: 12px; -fx-text-fill: #718779;"/>
                 </VBox>
 
                 <Region HBox.hgrow="ALWAYS"/>
 
-                <Label text="FOOTBALL STORE"
-                       style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #2871ce;"/>
+                <!-- IDENTIDAD FOOTBALL STORE -->
+                <HBox alignment="CENTER" spacing="10"
+                      style="-fx-background-color: #173B32; -fx-background-radius: 12; -fx-padding: 8 14;">
+
+                    <StackPane minWidth="44" prefWidth="44"
+                               minHeight="44" prefHeight="44"
+                               maxWidth="44" maxHeight="44"
+                               style="-fx-background-color: #269B58; -fx-background-radius: 22;">
+
+                        <Label text="👕"
+                               style="-fx-font-size: 26px; -fx-text-fill: white;"/>
+                    </StackPane>
+
+                    <VBox spacing="1">
+                        <Label text="FOOTBALL"
+                               style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+
+                        <Label text="STORE"
+                               style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #F28C38;"/>
+
+                        <Label text="PASIÓN POR LAS CAMISETAS"
+                               style="-fx-font-size: 8px; -fx-font-weight: bold; -fx-text-fill: #D5E9D9;"/>
+                    </VBox>
+
+                    <Label text="🏆"
+                           style="-fx-font-size: 24px; -fx-text-fill: white;"/>
+
+                </HBox>
+
             </HBox>
 
             <!-- CONTENIDO PRINCIPAL -->
@@ -177,7 +206,7 @@
 
                 <!-- TABLA DERECHA -->
                 <VBox spacing="12" HBox.hgrow="ALWAYS"
-                      style="-fx-background-color: white; -fx-background-radius: 12; -fx-border-color: #e1e8f0; -fx-border-radius: 12;">
+                      style="-fx-background-color: #F7FBF7; -fx-background-radius: 12; -fx-border-color: #C5DCCB; -fx-border-radius: 12;">
 
                     <padding>
                         <Insets top="18" right="18" bottom="16" left="18"/>
