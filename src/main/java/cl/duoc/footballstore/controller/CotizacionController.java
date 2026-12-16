@@ -931,7 +931,9 @@ public class CotizacionController {
         lblImagenSeleccionada.setText(
                 "Ninguna imagen seleccionada"
         );
-
+        imgVistaPrevia.setImage(null);
+        imgVistaPrevia.setVisible(false);
+        imgVistaPrevia.setManaged(false);
         btnGuardar.setText("Guardar cotización");
 
         tablaCotizaciones.getSelectionModel().clearSelection();
