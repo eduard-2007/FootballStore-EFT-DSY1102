@@ -7,11 +7,17 @@ import java.sql.Statement;
 
 public class ConexionBD {
 
-    private static final String URL = "jdbc:sqlite:football_store.db";
+    private static final String URL_PREDETERMINADA =
+            "jdbc:sqlite:football_store.db";
 
     public static Connection obtenerConexion() throws SQLException {
 
-        Connection conexion = DriverManager.getConnection(URL);
+        String url = System.getProperty(
+                "footballstore.db.url",
+                URL_PREDETERMINADA
+        );
+
+        Connection conexion = DriverManager.getConnection(url);
 
         try (Statement sentencia = conexion.createStatement()) {
             sentencia.execute("PRAGMA foreign_keys = ON");
