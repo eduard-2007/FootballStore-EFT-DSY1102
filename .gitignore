@@ -33,4 +33,4 @@ target/
 # Windows
 desktop.ini
 
-football_store.db
+/football_store.db
