@@ -76,17 +76,23 @@ public class CotizacionPersonalizada extends Cotizacion implements GenerableResu
     }
 
     public void setNombreJugador(String nombreJugador) {
+        if (nombreJugador == null || nombreJugador.isBlank()) {
+            throw new IllegalArgumentException(
+                    "Debe ingresar el nombre del jugador.");
+        }
         this.nombreJugador = nombreJugador;
-        validarDatos();
+    }
+
+    public void setNumeroJugador(int numeroJugador) {
+        if (numeroJugador < 0 || numeroJugador > 99) {
+            throw new IllegalArgumentException(
+                    "El número debe estar entre 0 y 99.");
+        }
+        this.numeroJugador = numeroJugador;
     }
 
     public int getNumeroJugador() {
         return numeroJugador;
-    }
-
-    public void setNumeroJugador(int numeroJugador) {
-        this.numeroJugador = numeroJugador;
-        validarDatos();
     }
 
     public int getCantidadParches() {
@@ -94,8 +100,11 @@ public class CotizacionPersonalizada extends Cotizacion implements GenerableResu
     }
 
     public void setCantidadParches(int cantidadParches) {
+        if (cantidadParches < 0) {
+            throw new IllegalArgumentException(
+                    "La cantidad de parches no puede ser negativa.");
+        }
         this.cantidadParches = cantidadParches;
-        validarDatos();
     }
 
 

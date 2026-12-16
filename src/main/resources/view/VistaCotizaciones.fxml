@@ -4,7 +4,8 @@
 
 <AnchorPane prefHeight="700.0" prefWidth="1100.0"
             xmlns="http://javafx.com/javafx/21"
-            xmlns:fx="http://javafx.com/fxml/1">
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="cl.duoc.footballstore.controller.CotizacionController">
 
     <children>
         <VBox spacing="18.0"
