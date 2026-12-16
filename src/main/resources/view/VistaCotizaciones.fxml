@@ -53,7 +53,7 @@
                         <Label text="STORE"
                                style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #F28C38;"/>
 
-                        <Label text="PASIÓN POR LAS CAMISETAS"
+                        <Label text="𝑷𝑨𝑺𝑰𝑶𝑵 𝑷𝑶𝑹 𝑬𝑳 𝑭𝑼𝑻𝑩𝑶𝑳"
                                style="-fx-font-size: 8px; -fx-font-weight: bold; -fx-text-fill: #D5E9D9;"/>
                     </VBox>
 

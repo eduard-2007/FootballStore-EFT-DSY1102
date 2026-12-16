@@ -11,14 +11,64 @@
             xmlns:fx="http://javafx.com/fxml/1"
             stylesheets="@../css/estilos.css">
     <top>
-        <VBox spacing="6.0" styleClass="page-header">
+        <HBox alignment="CENTER_LEFT" spacing="20.0"
+              styleClass="page-header">
+
             <padding>
                 <Insets top="26.0" right="30.0" bottom="18.0" left="30.0"/>
             </padding>
-            <Label text="Gestión de clientes" styleClass="page-title"/>
-            <Label text="Registra, consulta y administra los clientes de Football Store."
-                   styleClass="page-subtitle"/>
-        </VBox>
+
+            <VBox spacing="6.0">
+                <Label text="Gestión de clientes"
+                       styleClass="page-title"/>
+
+                <Label text="Registra, consulta y administra los clientes de Football Store."
+                       styleClass="page-subtitle"/>
+            </VBox>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <!-- IDENTIDAD FOOTBALL STORE -->
+            <HBox alignment="CENTER" spacing="10"
+                  style="-fx-background-color: #245846;
+                     -fx-background-radius: 12;
+                     -fx-padding: 8 14;">
+
+                <StackPane minWidth="44" prefWidth="44"
+                           minHeight="44" prefHeight="44"
+                           maxWidth="44" maxHeight="44"
+                           style="-fx-background-color: #269B58;
+                              -fx-background-radius: 22;">
+
+                    <Label text="👕"
+                           style="-fx-font-size: 26px;
+                              -fx-text-fill: white;"/>
+                </StackPane>
+
+                <VBox spacing="1">
+                    <Label text="FOOTBALL"
+                           style="-fx-font-size: 16px;
+                              -fx-font-weight: bold;
+                              -fx-text-fill: white;"/>
+
+                    <Label text="STORE"
+                           style="-fx-font-size: 16px;
+                              -fx-font-weight: bold;
+                              -fx-text-fill: #F28C38;"/>
+
+                    <Label text="𝑷𝑨𝑺𝑰𝑶𝑵 𝑷𝑶𝑹 𝑬𝑳 𝑭𝑼𝑻𝑩𝑶𝑳"
+                           style="-fx-font-size: 8px;
+                              -fx-font-weight: bold;
+                              -fx-text-fill: #D5E9D9;"/>
+                </VBox>
+
+                <Label text="🏆"
+                       style="-fx-font-size: 24px;
+                          -fx-text-fill: white;"/>
+
+            </HBox>
+
+        </HBox>
     </top>
 
     <center>
